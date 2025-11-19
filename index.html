@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Materiales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Inventario</div>
+    <div id="current-time"></div>
+    <ul class="nav-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-banner">
+    <h1>Registro de Materiales</h1>
+    <p>Administra tus materiales de forma rápida y moderna</p>
+  </div>
+
+  <!-- Contenedor de alertas -->
+  <div id="alert-container"></div>
+
+  <div class="content">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="side-panel">
+      <h2>Agregar Material</h2>
+      <form id="book-form" class="card">
+
+        <div class="field">
+          <label for="codigo">Código</label>
+          <input id="codigo" placeholder="Ej. MAT001" required />
+        </div>
+
+        <div class="field">
+          <label for="title">Nombre de material</label>
+          <input id="title" placeholder="Ej. Laptop, Proyector, Libro" required />
+        </div>
+
+        <div class="field">
+          <label for="author">Responsable</label>
+          <input id="author" placeholder="Ej. Juan Pérez" required />
+        </div>
+
+        <div class="field">
+          <label for="cantidad">Cantidad</label>
+          <input id="cantidad" type="number" min="1" placeholder="Ej. 1" required />
+        </div>
+
+        <div class="field">
+          <label for="ingreso">Fecha y hora de ingreso</label>
+          <input id="ingreso" type="datetime-local" />
+        </div>
+
+        <div class="field">
+          <label for="salida">Fecha y hora de salida</label>
+          <input id="salida" type="datetime-local" />
+        </div>
+
+        <div class="field">
+          <label for="regreso">Fecha y hora de regreso</label>
+          <input id="regreso" type="datetime-local" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <button type="button" id="clear-btn" class="btn secondary">Limpiar</button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div class="main-panel card">
+      <h2>Materiales Registrados</h2>
+
+      <div class="search-container">
+        <input type="text" id="search" class="search-top" placeholder="Buscar por código, nombre o responsable">
+      </div>
+
+      <!-- CONTADORES -->
+      <div class="counters">
+        <span id="available-count">Disponibles: 0</span> |
+        <span id="occupied-count">Ocupados: 0</span>
+      </div>
+
+      <table id="books-table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Material</th>
+            <th>Responsable</th>
+            <th>Cantidad</th>
+            <th>Ingreso</th>
+            <th>Salida</th>
+            <th>Regreso</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2 style="margin-top:25px;">Historial de Movimientos</h2>
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Acción</th>
+            <th>Código</th>
+            <th>Material</th>
+            <th>Responsable</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <button id="goTop">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
